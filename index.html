@@ -115,19 +115,56 @@
       document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
       render();
     }));
-    document.getElementById("checkout").addEventListener("click",()=>{
-      const lines=products.filter(p=>cart[p.id]).map(p=>`${p.name} x${cart[p.id]} — ${money(p.price*cart[p.id])}`);
-      if (!lines.length) { alert("សូមជ្រើសរើសផលិតផលជាមុនសិន។"); return; }
-      const total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
-      const message="Hello ChaseMe! I would like to order:\n"+lines.join("\n")+"\nTotal: "+money(total)+"\nPlease contact me to confirm delivery.";
-      if (tg) {
-        tg.showAlert("Order summary is ready. Next, connect your shop's Telegram bot to receive orders.");
-        tg.sendData(JSON.stringify({type:"order_draft",items:products.filter(p=>cart[p.id]).map(p=>({id:p.id,name:p.name,quantity:cart[p.id],price:p.price})),total}));
-      } else {
-        if (navigator.share) navigator.share({title:"ChaseMe order",text:message}).catch(()=>{});
-        else alert(message);
-      }
-    });
+   document.getElementById("checkout").addEventListener("click", async () => {
+const selected = products.filter(p => cart[p.id]);
+if (!selected.length) {
+alert("សូមជ្រើសរើសផលិតផលជាមុនសិន។");
+return;
+}
+
+const name = prompt("Your name:");
+if (!name || !name.trim()) return;
+
+const phone = prompt("Your phone number:");
+if (!phone || !phone.trim()) return;
+
+const address = prompt("Your delivery address:");
+if (!address || !address.trim()) return;
+
+const total = products.reduce((s, p) => s + p.price * (cart[p.id] || 0), 0);
+
+const order = {
+name: name.trim(),
+phone: phone.trim(),
+address: address.trim(),
+items: selected.map(p => ({
+id: p.id,
+name: p.name,
+quantity: cart[p.id],
+price: p.price
+})),
+total: money(total)
+};
+
+try {
+const response = await fetch("https://black-bar-075b.eiiochyou.workers.dev/", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(order)
+});
+
+if (!response.ok) throw new Error("Order failed");
+
+const result = await response.json();
+if (!result.success) throw new Error("Order failed");
+
+alert("Your order was sent successfully!");
+Object.keys(cart).forEach(id => delete cart[id]);
+render();
+} catch (error) {
+alert("Could not send order. Please try again.");
+}
+});
     render();
   </script>
 </body>
