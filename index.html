@@ -65,9 +65,8 @@ footer{text-align:center;color:#817875;font-size:11px;padding:15px 18px 28px}
 <div class="section-head"><h2>Shop products</h2><span id="count"></span></div>
 <div class="filters">
 <button class="filter active" data-cat="All">All</button>
+<button class="filter" data-cat="Feminine Care">Feminine Care</button>
 <button class="filter" data-cat="Skincare">Skincare</button>
-<button class="filter" data-cat="Body care">Body care</button>
-<button class="filter" data-cat="Beauty">Beauty</button>
 </div>
 <div class="grid" id="products"></div>
 <div class="cartbar">
@@ -83,13 +82,17 @@ const ABA_QR="https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/My
 const TELEGRAM_BOT="https://t.me/ChaseMeShopBot";
 
 const products=[
-{id:1,name:"Fuyanjie Feminine Wash",desc:"680ml · Feminine Care",price:13,cat:"Skincare",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuyanjie%20680ml.jpg"},
-{id:2,name:"Gentle Facial Cleanser",desc:"Sample product · Skincare",price:9,cat:"Skincare",image:""},
-{id:3,name:"Nourishing Body Lotion",desc:"Sample product · Body care",price:10,cat:"Body care",image:""},
-{id:4,name:"Daily Sun Protection",desc:"Sample product · Skincare",price:11,cat:"Skincare",image:""},
-{id:5,name:"Lip & Cheek Tint",desc:"Sample product · Beauty",price:8,cat:"Beauty",image:""},
-{id:6,name:"Body Care Set",desc:"Sample product · Body care",price:15,cat:"Body care",image:""}
+
+const products=[
+{id:1,name:"Fuyanjie Feminine Wash 680ml",desc:"680ml · Feminine Care",price:13,cat:"Feminine Care",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuyanjie%20680ml.jpg"},
+{id:2,name:"Fuyanjie Feminine Wash 300ml",desc:"300ml · Feminine Care",price:8.5,cat:"Feminine Care",image:""},
+{id:3,name:"Eiio Sheet Mask",desc:"Sheet Mask · Skincare",price:12,cat:"Skincare",image:""},
+{id:4,name:"Eiio Clay Mask",desc:"Clay Mask · Skincare",price:13,cat:"Skincare",image:""},
+{id:5,name:"Fuyanjie Spray",desc:"Feminine Care Spray",price:9.5,cat:"Feminine Care",image:""},
+{id:6,name:"Rose Collagen Feminine Wash (Fuyanjie)",desc:"Rose Collagen · Feminine Care",price:13,cat:"Feminine Care",image:""}
 ];
+
+
 
 const cart={};
 let category="All";
