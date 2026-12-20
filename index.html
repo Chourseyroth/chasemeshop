@@ -7,11 +7,23 @@
 <meta name="theme-color" content="#f8f3f1">
 <title>ChaseMe Beauty Shop</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-:root{--ink:#282321;--pink:#d98f9d;--cream:#fbf7f4;--line:#eee5e1}
+:root{
+--ink:#282321;
+--pink:#d98f9d;
+--cream:#fbf7f4;
+--line:#eee5e1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
-header{padding:24px 18px;background:linear-gradient(135deg,#f4dfe1,#fbf5f1)}
+body{
+margin:0;background:var(--cream);color:var(--ink);
+font-family:Arial,sans-serif
+}
+header{
+padding:24px 18px;
+background:linear-gradient(135deg,#f4dfe1,#fbf5f1)
+}
 .top{display:flex;justify-content:space-between;align-items:center}
 .brand{font-family:Georgia,serif;font-size:29px;font-weight:bold}
 .tag{font-size:12px;letter-spacing:2px;color:#806b6c;margin-top:4px}
@@ -20,60 +32,117 @@ header{padding:24px 18px;background:linear-gradient(135deg,#f4dfe1,#fbf5f1)}
 .hero h1{font-family:Georgia,serif;font-size:30px;margin:0 0 9px}
 .hero p{font-size:14px;color:#765f60}
 main{padding:18px;max-width:760px;margin:auto}
-.search{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.search{
+width:100%;padding:13px;border:1px solid var(--line);
+border-radius:14px;font-size:14px
+}
 .section-head{display:flex;justify-content:space-between;margin:23px 0 13px}
 .filters{display:flex;gap:8px;overflow:auto;padding-bottom:10px}
-.filter{white-space:nowrap;border:1px solid var(--line);border-radius:20px;background:white;padding:8px 13px}
+.filter{
+white-space:nowrap;border:1px solid var(--line);
+border-radius:20px;background:white;padding:8px 13px;cursor:pointer
+}
 .filter.active{background:var(--ink);color:white}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.photo{aspect-ratio:1;background:linear-gradient(145deg,#f5e8e5,#f9f4f0);display:grid;place-items:center;text-align:center;color:#a88e8c;font-size:13px}
-.photo img{width:100%;height:100%;object-fit:cover}
+.product{
+background:white;border:1px solid var(--line);
+border-radius:16px;overflow:hidden
+}
+.photo{
+aspect-ratio:1;background:linear-gradient(145deg,#f5e8e5,#f9f4f0);
+overflow:hidden;display:grid;place-items:center;
+color:#a88e8c;font-size:13px;text-align:center
+}
+.photo img{width:100%;height:100%;object-fit:contain}
 .details{padding:11px}
 .name{font-size:14px;font-weight:bold;min-height:34px}
 .desc{font-size:11px;color:#817875;margin-top:4px;min-height:27px}
 .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.add{border:0;border-radius:10px;background:var(--pink);color:white;padding:8px 11px}
-.add-placeholder{background:#fff;border:2px dashed #d9b9bc;color:#98777b;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;text-align:center}
-.cartbar{position:sticky;bottom:12px;margin:20px 0 10px;background:#292321;color:white;border-radius:16px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 28px #0002}
+.add{
+border:0;border-radius:10px;background:var(--pink);
+color:white;padding:8px 11px;cursor:pointer
+}
+.add-placeholder{
+background:#fff;border:2px dashed #d9b9bc;color:#98777b;
+min-height:230px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;border-radius:16px;text-align:center
+}
+.cartbar{
+position:sticky;bottom:12px;margin:20px 0 10px;
+background:#292321;color:white;border-radius:16px;
+padding:13px 15px;display:flex;align-items:center;
+justify-content:space-between;box-shadow:0 8px 28px #0002
+}
 .cartbar small{color:#e5d8d5;display:block;margin-top:3px}
-.checkout{border:0;border-radius:11px;background:#e9b6bd;color:#332729;padding:11px 14px;font-weight:bold}
+.checkout{
+border:0;border-radius:11px;background:#e9b6bd;
+color:#332729;padding:11px 14px;font-weight:bold;cursor:pointer
+}
 footer{text-align:center;color:#817875;font-size:11px;padding:15px 18px 28px}
-.empty{grid-column:1/-1;text-align:center;padding:30px}
-.modal{position:fixed;inset:0;background:#0008;z-index:99;display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto}
-.modal-box{background:white;border-radius:18px;padding:20px;width:100%;max-width:420px;text-align:center;max-height:95vh;overflow:auto}
-.modal-box img{width:100%;max-width:300px;height:auto;margin:12px auto;display:block}
-.modal-box button,.telegram-link{display:block;width:100%;padding:13px;border:0;border-radius:10px;background:#d98f9d;color:white;font-weight:bold;margin-top:12px;text-decoration:none}
+.modal{
+position:fixed;inset:0;background:#0008;z-index:99;
+display:flex;align-items:center;justify-content:center;
+padding:15px;overflow:auto
+}
+.modal-box{
+background:white;border-radius:18px;padding:20px;width:100%;
+max-width:420px;text-align:center;max-height:95vh;overflow:auto
+}
+.modal-box img{
+width:100%;max-width:300px;height:auto;margin:12px auto;display:block
+}
+.modal-box button,.telegram-link{
+display:block;width:100%;padding:13px;border:0;border-radius:10px;
+background:#d98f9d;color:white;font-weight:bold;
+margin-top:12px;text-decoration:none;cursor:pointer
+}
 .total{font-size:25px;font-weight:bold;margin:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
+
 <body>
 <header>
 <div class="top">
-<div><div class="brand">ChaseMe</div><div class="tag">BEAUTY • SKINCARE • SELF-CARE</div></div>
+<div>
+<div class="brand">ChaseMe</div>
+<div class="tag">BEAUTY • FEMININE CARE • SELF-CARE</div>
+</div>
 <div class="pill">Online Shop</div>
 </div>
 <div class="hero">
 <h1>Find your everyday beauty.</h1>
-<p>ស្វែងរកផលិតផលថែរក្សាសម្រស់ដែលអ្នកចូលចិត្ត ✨</p>
+<p>ស្វែងរកផលិតផលដែលអ្នកចូលចិត្ត ✨</p>
 </div>
 </header>
 
 <main>
 <input id="search" class="search" type="search" placeholder="ស្វែងរកផលិតផល...">
-<div class="section-head"><h2>Shop products</h2><span id="count"></span></div>
+
+<div class="section-head">
+<h2>Shop products</h2>
+<span id="count"></span>
+</div>
+
 <div class="filters">
 <button class="filter active" data-cat="All">All</button>
 <button class="filter" data-cat="Feminine Care">Feminine Care</button>
 <button class="filter" data-cat="Skincare">Skincare</button>
 </div>
+
 <div class="grid" id="products"></div>
+
 <div class="cartbar">
-<div><strong>🛍 My cart · <span id="cart-count">0</span></strong><small id="cart-total">$0.00</small></div>
+<div>
+<strong>🛍 My cart · <span id="cart-count">0</span></strong>
+<small id="cart-total">$0.00</small>
+</div>
 <button class="checkout" id="checkout">Order now →</button>
 </div>
 </main>
+
 <footer>ChaseMe · Thank you for shopping with us ♡</footer>
 
 <script>
@@ -81,56 +150,131 @@ const WORKER_URL="https://black-bar-075b.eiiochyou.workers.dev/";
 const ABA_QR="https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/My%20KHQR.jpg";
 const TELEGRAM_BOT="https://t.me/ChaseMeShopBot";
 
-
 const products=[
-{id:1,name:"Fuyanjie Feminine Wash 680ml",desc:"680ml · Feminine Care",price:13,cat:"Feminine Care",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuyanjie%20680ml.jpg"},
-{id:2,name:"Fuyanjie Feminine Wash 300ml",desc:"300ml · Feminine Care",price:8.5,cat:"Feminine Care",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuynajie%20300ml.jpg"},
-{id:3,name:"Eiio Sheet Mask",desc:"Sheet Mask · Skincare",price:12,cat:"Skincare",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Eiio%20Sheet%20mask.jpg"},
-{id:4,name:"Eiio Clay Mask",desc:"Clay Mask · Skincare",price:13,cat:"Skincare",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Eiio%20Clay%20mask.jpg"},
-{id:5,name:"Fuyanjie Spray",desc:"Feminine Care Spray",price:9.5,cat:"Feminine Care",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuyanjie%20Spray.jpg"},
-{id:6,name:"Rose Collagen Feminine Wash (Fuyanjie)",desc:"Rose Collagen · Feminine Care",price:13,cat:"Feminine Care",image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Rose%20Collagen%20Feminine%20wash.jpg"}
+{
+id:1,
+name:"Fuyanjie Feminine Wash 680ml",
+desc:"680ml · Feminine Care",
+price:13,
+cat:"Feminine Care",
+image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuyanjie%20680ml.jpg"
+},
+{
+id:2,
+name:"Fuyanjie Feminine Wash 300ml",
+desc:"300ml · Feminine Care",
+price:8.5,
+cat:"Feminine Care",
+image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuynajie%20300ml.jpg"
+},
+{
+id:3,
+name:"Eiio Sheet Mask",
+desc:"Sheet Mask · Skincare",
+price:12,
+cat:"Skincare",
+image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Eiio%20Sheet%20mask.jpg"
+},
+{
+id:4,
+name:"Eiio Clay Mask",
+desc:"Clay Mask · Skincare",
+price:13,
+cat:"Skincare",
+image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Eiio%20Clay%20mask.jpg"
+},
+{
+id:5,
+name:"Fuyanjie Spray",
+desc:"Feminine Care Spray",
+price:9.5,
+cat:"Feminine Care",
+image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Fuyanjie%20Spray.jpg"
+},
+{
+id:6,
+name:"Rose Collagen Feminine Wash (Fuyanjie)",
+desc:"Rose Collagen · Feminine Care",
+price:13,
+cat:"Feminine Care",
+image:"https://raw.githubusercontent.com/Chourseyroth/chasemeshop/main/Rose%20Collagen%20Feminine%20wash.jpg"
+}
 ];
-
-
-
 
 const cart={};
 let category="All";
 const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+
+if(tg){
+tg.ready();
+tg.expand();
+}
+
 const money=n=>"$"+Number(n).toFixed(2);
 
 function render(){
 const q=document.getElementById("search").value.toLowerCase().trim();
-const shown=products.filter(p=>(category==="All"||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+
+const shown=products.filter(p=>
+(category==="All"||p.cat===category)&&
+(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q))
+);
+
 document.getElementById("count").textContent=shown.length+" items";
+
 document.getElementById("products").innerHTML=
-(shown.map(p=>`
+shown.map(p=>`
 <article class="product">
-<div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}">`:"Product photo<br>(add image URL)"}</div>
+<div class="photo">
+<img src="${p.image}" alt="${p.name}"
+onerror="this.style.display='none';this.parentElement.textContent='Image unavailable';">
+</div>
 <div class="details">
 <div class="name">${p.name}</div>
 <div class="desc">${p.desc}</div>
-<div class="price-row"><b>${money(p.price)}</b><button class="add" onclick="addToCart(${p.id})">Add +</button></div>
-</div></article>`).join(""))+
-(category==="All"&&!q?`<div class="add-placeholder"><div style="font-size:32px">＋</div><b>Add item</b><small>បន្ថែមផលិតផលថ្មីនៅពេលក្រោយ</small></div>`:"");
+<div class="price-row">
+<b>${money(p.price)}</b>
+<button class="add" onclick="addToCart(${p.id})">Add +</button>
+</div>
+</div>
+</article>
+`).join("")+
+(category==="All"&&!q?
+`<div class="add-placeholder">
+<div style="font-size:32px">＋</div>
+<b>Add item</b>
+<small>បន្ថែមផលិតផលថ្មីនៅពេលក្រោយ</small>
+</div>`:"");
+
 const qty=Object.values(cart).reduce((a,b)=>a+b,0);
 const subtotal=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
+
 document.getElementById("cart-count").textContent=qty;
 document.getElementById("cart-total").textContent=money(subtotal);
 }
-function addToCart(id){cart[id]=(cart[id]||0)+1;render();}
-document.getElementById("search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
-category=b.dataset.cat;
-document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+
+function addToCart(id){
+cart[id]=(cart[id]||0)+1;
 render();
-}));
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+document.querySelectorAll(".filter").forEach(b=>{
+b.addEventListener("click",()=>{
+category=b.dataset.cat;
+document.querySelectorAll(".filter").forEach(x=>
+x.classList.toggle("active",x===b)
+);
+render();
+});
+});
 
 function showProvincePayment(order,total,subtotal,deliveryFee){
 const box=document.createElement("div");
 box.className="modal";
 box.id="abaPayment";
+
 box.innerHTML=`
 <div class="modal-box">
 <h2>CHASEME · ABA PAYMENT</h2>
@@ -139,25 +283,33 @@ box.innerHTML=`
 <p>ថ្លៃដឹកជញ្ជូន៖ ${money(deliveryFee)}</p>
 <div class="total">សរុបត្រូវបង់ ${money(total)}</div>
 <img src="${ABA_QR}" alt="ChaseMe ABA QR">
-<p>សូមស្កេន QR ខាងលើ ដើម្បីបង់ប្រាក់ចំនួន ${money(total)}។</p>
+<p>សូមស្កេន QR ដើម្បីបង់ប្រាក់ចំនួន ${money(total)}។</p>
 <p>លេខ Order: <b>${order.orderId}</b></p>
 <p>បន្ទាប់ពីបង់ប្រាក់ សូមផ្ញើ Screenshot និងលេខ Order ទៅ Telegram របស់ហាង។</p>
 <a class="telegram-link" href="${TELEGRAM_BOT}" target="_blank">Send payment screenshot on Telegram</a>
 <button onclick="document.getElementById('abaPayment').remove()">Close</button>
 </div>`;
+
 document.body.appendChild(box);
 }
 
 document.getElementById("checkout").addEventListener("click",async()=>{
 const selected=products.filter(p=>cart[p.id]);
-if(!selected.length){alert("សូមជ្រើសរើសផលិតផលជាមុនសិន។");return;}
+
+if(!selected.length){
+alert("សូមជ្រើសរើសផលិតផលជាមុនសិន។");
+return;
+}
 
 const name=prompt("Your name:");
 if(!name?.trim())return;
+
 const phone=prompt("Your phone number:");
 if(!phone?.trim())return;
+
 const address=prompt("Your delivery address:");
 if(!address?.trim())return;
+
 const deliveryArea=prompt("Delivery area: Type Phnom Penh or Province");
 if(!deliveryArea)return;
 
@@ -183,7 +335,8 @@ const orderId="CM"+Date.now().toString().slice(-9);
 const orderTime=new Date().toLocaleString("en-GB",{timeZone:"Asia/Phnom_Penh"});
 
 const order={
-orderId,orderTime,
+orderId,
+orderTime,
 name:name.trim(),
 phone:phone.trim(),
 address:address.trim(),
@@ -193,7 +346,10 @@ subtotal:subtotal.toFixed(2),
 payment,
 paymentStatus:delivery==="Province"?"Awaiting full ABA payment":"Cash on Delivery",
 items:selected.map(p=>({
-id:p.id,name:p.name,quantity:cart[p.id],price:p.price
+id:p.id,
+name:p.name,
+quantity:cart[p.id],
+price:p.price
 })),
 total:total.toFixed(2)
 };
@@ -204,7 +360,9 @@ method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify(order)
 });
+
 if(!response.ok)throw new Error("Order failed");
+
 const result=await response.json();
 if(!result.success)throw new Error("Order failed");
 
@@ -220,6 +378,7 @@ alert("Order successful!\nTotal: "+money(total)+"\nPayment: Cash on Delivery");
 alert("Could not send order. Please try again.");
 }
 });
+
 render();
 </script>
 </body>
